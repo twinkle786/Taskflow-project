@@ -1,0 +1,10 @@
+const express = require('express');
+const router = express.Router();
+const { getTasks, createTask, getTask, updateTask, updateTaskStatus, deleteTask, updateSubtask } = require('../controllers/taskController');
+const { protect } = require('../middleware/authMiddleware');
+router.use(protect);
+router.route('/').get(getTasks).post(createTask);
+router.route('/:id').get(getTask).put(updateTask).delete(deleteTask);
+router.patch('/:id/status', updateTaskStatus);
+router.patch('/:id/subtasks/:subtaskId', updateSubtask);
+module.exports = router;

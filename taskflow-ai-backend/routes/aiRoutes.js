@@ -1,0 +1,14 @@
+const express = require('express');
+const router = express.Router();
+const { suggestTasks, chat, predictPriority, projectHealthReport, dailyPlan, generateDescription, suggestDeadline, weeklySummary } = require('../controllers/aiController');
+const { protect } = require('../middleware/authMiddleware');
+router.use(protect);
+router.post('/suggest-tasks', suggestTasks);
+router.post('/chat', chat);
+router.post('/predict-priority', predictPriority);
+router.post('/project-health', projectHealthReport);
+router.post('/daily-plan', dailyPlan);
+router.post('/generate-description', generateDescription);
+router.post('/suggest-deadline', suggestDeadline);
+router.get('/weekly-summary', weeklySummary);
+module.exports = router;
