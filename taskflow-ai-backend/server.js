@@ -18,12 +18,13 @@ const userRoutes = require('./routes/userRoutes');
 const commentRoutes = require('./routes/commentRoutes');
 
 const app = express();
+app.set('trust proxy', 1);
 
 connectDB();
 
 // Security
 const allowedOrigins = process.env.CLIENT_URL
-  ? process.env.CLIENT_URL.split(',').map((o) => o.trim())
+  ? process.env.CLIENT_URL.split(',').map((o) => o.trim().replace(/\/+$/, '')).filter(Boolean)
   : ['http://localhost:5173'];
 
 app.use(helmet());

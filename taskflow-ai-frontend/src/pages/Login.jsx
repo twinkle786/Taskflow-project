@@ -21,7 +21,7 @@ export default function Login() {
       navigate('/dashboard')
     } catch (err) {
       if (!err.response) {
-        toast.error('Cannot reach backend server on http://localhost:5000. Please start the backend server.')
+        toast.error('Cannot reach the server. Please try again in a moment.')
       } else {
         toast.error(err.response?.data?.message || 'Login failed. Please try again.')
       }
