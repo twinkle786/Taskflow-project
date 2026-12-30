@@ -23,9 +23,14 @@ app.set('trust proxy', 1);
 connectDB();
 
 // Security
-const allowedOrigins = process.env.CLIENT_URL
+const defaultOrigins = [
+  'http://localhost:5173',
+  'https://taskflow-project-gules.vercel.app',
+];
+const envOrigins = process.env.CLIENT_URL
   ? process.env.CLIENT_URL.split(',').map((o) => o.trim().replace(/\/+$/, '')).filter(Boolean)
-  : ['http://localhost:5173'];
+  : [];
+const allowedOrigins = [...new Set([...defaultOrigins, ...envOrigins])];
 
 app.use(helmet());
 app.use(cors({

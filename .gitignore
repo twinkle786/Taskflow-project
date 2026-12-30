@@ -9,6 +9,7 @@ node_modules/
 # Build outputs
 dist/
 build/
+.vercel/
 
 # Logs & OS files
 *.log
