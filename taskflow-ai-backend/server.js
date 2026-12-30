@@ -23,18 +23,26 @@ app.set('trust proxy', 1);
 connectDB();
 
 // Security
-const defaultOrigins = [
-  'http://localhost:5173',
-  'https://taskflow-project-gules.vercel.app',
-];
 const envOrigins = process.env.CLIENT_URL
   ? process.env.CLIENT_URL.split(',').map((o) => o.trim().replace(/\/+$/, '')).filter(Boolean)
   : [];
-const allowedOrigins = [...new Set([...defaultOrigins, ...envOrigins])];
+const allowedOrigins = new Set([
+  'http://localhost:5173',
+  'https://taskflow-project-gules.vercel.app',
+  'https://taskflow-project-twinkle786s-projects.vercel.app',
+  'https://taskflow-project-git-main-twinkle786s-projects.vercel.app',
+  ...envOrigins,
+]);
+const vercelDeploymentOrigin = /^https:\/\/taskflow-project-[a-z0-9-]+-twinkle786s-projects\.vercel\.app$/;
 
 app.use(helmet());
 app.use(cors({
-  origin: allowedOrigins,
+  origin: (origin, callback) => {
+    if (!origin || allowedOrigins.has(origin) || vercelDeploymentOrigin.test(origin)) {
+      return callback(null, true);
+    }
+    return callback(new Error('Not allowed by CORS'));
+  },
   credentials: true,
   methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization'],
